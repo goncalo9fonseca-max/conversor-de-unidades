@@ -23,35 +23,39 @@ def ler_numero():
         except ValueError:
             print("Erro: escreve um número, por exemplo 10 ou 2.5.")
 
-while True:
-    print("\n1 - Quilómetros para milhas")
-    print("2 - Milhas para quilómetros")
-    print("3 - Quilogramas para libras")
-    print("4 - Libras para quilogramas")
-    print("5 - Celsius para Fahrenheit")
-    print("6 - Fahrenheit para Celsius")
-    print("7 - Sair")
-    opcao = input("Escolhe uma opção: ")
+def main():
+    while True:
+        print("\n1 - Quilómetros para milhas")
+        print("2 - Milhas para quilómetros")
+        print("3 - Quilogramas para libras")
+        print("4 - Libras para quilogramas")
+        print("5 - Celsius para Fahrenheit")
+        print("6 - Fahrenheit para Celsius")
+        print("7 - Sair")
+        opcao = input("Escolhe uma opção: ")
 
-    if opcao == "7":
-        print("Até já!")
-        break
+        if opcao == "7":
+            print("Até já!")
+            break
 
-    if opcao not in ["1", "2", "3", "4", "5", "6"]:
-        print("Opção inválida.")
-        continue
+        if opcao not in ["1", "2", "3", "4", "5", "6"]:
+            print("Opção inválida.")
+            continue
 
-    valor = ler_numero()
+        valor = ler_numero()
 
-    if opcao == "1":
-        print(f"{valor} km = {km_para_milhas(valor):.2f} milhas")
-    elif opcao == "2":
-        print(f"{valor} milhas = {milhas_para_km(valor):.2f} km")
-    elif opcao == "3":
-        print(f"{valor} kg = {kg_para_libras(valor):.2f} libras")
-    elif opcao == "4":
-        print(f"{valor} libras = {libras_para_kg(valor):.2f} kg")
-    elif opcao == "5":
-        print(f"{valor} °C = {celsius_para_fahrenheit(valor):.2f} °F")
-    elif opcao == "6":
-        print(f"{valor} °F = {fahrenheit_para_celsius(valor):.2f} °C")
+        if opcao == "1":
+            print(f"{valor} km = {km_para_milhas(valor):.2f} milhas")
+        elif opcao == "2":
+            print(f"{valor} milhas = {milhas_para_km(valor):.2f} km")
+        elif opcao == "3":
+            print(f"{valor} kg = {kg_para_libras(valor):.2f} libras")
+        elif opcao == "4":
+            print(f"{valor} libras = {libras_para_kg(valor):.2f} kg")
+        elif opcao == "5":
+            print(f"{valor} °C = {celsius_para_fahrenheit(valor):.2f} °F")
+        elif opcao == "6":
+            print(f"{valor} °F = {fahrenheit_para_celsius(valor):.2f} °C")
+
+if __name__ == "__main__":
+    main()
