@@ -16,6 +16,32 @@ def celsius_para_fahrenheit(c):
 def fahrenheit_para_celsius(f):
     return (f - 32) * 5 / 9
 
+def metros_para_pes(metros):
+    return metros * 3.28084
+
+def pes_para_metros(pes):
+    return pes / 3.28084
+
+def litros_para_galoes(litros):
+    return litros * 0.264172
+
+def galoes_para_litros(galoes):
+    return galoes / 0.264172
+
+# Cada opção guarda: unidade de origem, unidade de destino e a função de conversão
+CONVERSOES = {
+    "1": ("km", "milhas", km_para_milhas),
+    "2": ("milhas", "km", milhas_para_km),
+    "3": ("kg", "libras", kg_para_libras),
+    "4": ("libras", "kg", libras_para_kg),
+    "5": ("°C", "°F", celsius_para_fahrenheit),
+    "6": ("°F", "°C", fahrenheit_para_celsius),
+    "7": ("metros", "pés", metros_para_pes),
+    "8": ("pés", "metros", pes_para_metros),
+    "9": ("litros", "galões", litros_para_galoes),
+    "10": ("galões", "litros", galoes_para_litros),
+}
+
 def ler_numero():
     while True:
         try:
@@ -25,37 +51,22 @@ def ler_numero():
 
 def main():
     while True:
-        print("\n1 - Quilómetros para milhas")
-        print("2 - Milhas para quilómetros")
-        print("3 - Quilogramas para libras")
-        print("4 - Libras para quilogramas")
-        print("5 - Celsius para Fahrenheit")
-        print("6 - Fahrenheit para Celsius")
-        print("7 - Sair")
-        opcao = input("Escolhe uma opção: ")
+        print()
+        for chave, (origem, destino, _) in CONVERSOES.items():
+            print(f"{chave} - {origem} para {destino}")
+        print("0 - Sair")
+        opcao = input("Escolhe uma opção: ").strip()
 
-        if opcao == "7":
+        if opcao == "0":
             print("Até já!")
             break
-
-        if opcao not in ["1", "2", "3", "4", "5", "6"]:
+        if opcao not in CONVERSOES:
             print("Opção inválida.")
             continue
 
+        origem, destino, funcao = CONVERSOES[opcao]
         valor = ler_numero()
-
-        if opcao == "1":
-            print(f"{valor} km = {km_para_milhas(valor):.2f} milhas")
-        elif opcao == "2":
-            print(f"{valor} milhas = {milhas_para_km(valor):.2f} km")
-        elif opcao == "3":
-            print(f"{valor} kg = {kg_para_libras(valor):.2f} libras")
-        elif opcao == "4":
-            print(f"{valor} libras = {libras_para_kg(valor):.2f} kg")
-        elif opcao == "5":
-            print(f"{valor} °C = {celsius_para_fahrenheit(valor):.2f} °F")
-        elif opcao == "6":
-            print(f"{valor} °F = {fahrenheit_para_celsius(valor):.2f} °C")
+        print(f"{valor} {origem} = {funcao(valor):.2f} {destino}")
 
 if __name__ == "__main__":
     main()
