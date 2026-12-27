@@ -16,6 +16,13 @@ def celsius_para_fahrenheit(c):
 def fahrenheit_para_celsius(f):
     return (f - 32) * 5 / 9
 
+def ler_numero():
+    while True:
+        try:
+            return float(input("Valor: "))
+        except ValueError:
+            print("Erro: escreve um número, por exemplo 10 ou 2.5.")
+
 while True:
     print("\n1 - Quilómetros para milhas")
     print("2 - Milhas para quilómetros")
@@ -34,7 +41,7 @@ while True:
         print("Opção inválida.")
         continue
 
-    valor = float(input("Valor: "))
+    valor = ler_numero()
 
     if opcao == "1":
         print(f"{valor} km = {km_para_milhas(valor):.2f} milhas")
